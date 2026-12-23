@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Sản phẩm')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main>
+    <h1>Sản phẩm</h1>
+
+    <form method="get" action="/products" class="toolbar">
+        <input name="keyword" th:value="${keyword}" placeholder="Tìm sản phẩm...">
+        <select name="sort">
+            <option value="id"    th:selected="${sort == 'id'}">Mặc định</option>
+            <option value="name"  th:selected="${sort == 'name'}">Tên</option>
+            <option value="price" th:selected="${sort == 'price'}">Giá</option>
+            <option value="stock" th:selected="${sort == 'stock'}">Tồn kho</option>
+        </select>
+        <select name="order">
+            <option value="asc"  th:selected="${order == 'asc'}">Tăng dần</option>
+            <option value="desc" th:selected="${order == 'desc'}">Giảm dần</option>
+        </select>
+        <button>Tìm</button>
+    </form>
+
+    <p class="err" th:if="${error}" th:text="${error}">lỗi</p>
+    <p th:if="${products.isEmpty()}">Không có sản phẩm nào.</p>
+    <table th:unless="${products.isEmpty()}">
+        <tr><th>Tên</th><th>Loại</th><th>Giá (đ)</th><th>Còn</th><th></th></tr>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.name}">tên</td>
+            <td th:text="${p.category}">loại</td>
+            <td th:text="${p.price}">giá</td>
+            <td th:text="${p.stock}">còn</td>
+            <td>
+                <form method="post" action="/cart/add">
+                    <input type="hidden" name="productId" th:value="${p.id}">
+                    <button>Thêm vào giỏ</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

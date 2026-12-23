@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Giỏ hàng')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main>
+    <h1>Giỏ hàng</h1>
+    <p th:if="${lines.isEmpty()}">Giỏ hàng trống. <a href="/products">Mua sắm ngay</a></p>
+    <th:block th:unless="${lines.isEmpty()}">
+        <table>
+            <tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th></tr>
+            <tr th:each="l : ${lines}">
+                <td th:text="${l.name}">tên</td>
+                <td th:text="${l.price}">0</td>
+                <td th:text="${l.quantity}">1</td>
+                <td th:text="${l.lineTotal}">0</td>
+            </tr>
+        </table>
+        <p class="price">Tổng cộng: <span th:text="${total} + ' đ'">0</span></p>
+        <form method="post" action="/cart/checkout"><button>Thanh toán</button></form>
+        <form method="post" action="/cart/clear"><button class="secondary">Xoá giỏ hàng</button></form>
+    </th:block>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | VNPT Shop'">VNPT Shop</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header th:fragment="nav">
+    <div class="banner">Giảm 10% gói cước Data cuối năm</div>
+    <nav>
+        <a href="/products" class="logo">VNPT Shop</a>
+        <a href="/products">Sản phẩm</a>
+        <a href="/cart">Giỏ hàng</a>
+        <span class="spacer"></span>
+        <th:block th:if="${session.user == null}">
+            <a href="/login">Đăng nhập</a>
+            <a href="/register" class="btn">Đăng ký</a>
+        </th:block>
+        <th:block th:if="${session.user != null}">
+            <span th:text="${session.user.username}">tài khoản</span>
+            <a href="/logout">Đăng xuất</a>
+        </th:block>
+    </nav>
+</header>
+
+<footer th:fragment="footer">
+    <span>VNPT Shop · Hotline 1800 1091</span>
+</footer>
+
+</body>
+</html>

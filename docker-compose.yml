@@ -1,0 +1,11 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: vnptshop-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: vnptshop
+      MYSQL_USER: vnptshop
+      MYSQL_PASSWORD: vnptshop
+    ports:
+      - "127.0.0.1:3310:3306"

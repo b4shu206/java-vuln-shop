@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Thanh toán')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main>
+    <h1>Thanh toán qua VNPT Pay</h1>
+    <div class="card">
+        <p>Mã đơn hàng: <b th:text="${order.code}">DH</b></p>
+        <p>Số tiền: <b th:text="${order.total} + ' đ'">0</b></p>
+        <p>Trạng thái: <b th:text="${order.status}">PENDING</b></p>
+    </div>
+
+    <th:block th:if="${order.status == 'PENDING'}">
+        <p>Cổng VNPT Pay (giả lập) sẽ gửi kết quả về shop như sau:</p>
+        <pre class="detail" id="xml" th:text="${xml}">xml</pre>
+        <button onclick="pay()">Xác nhận thanh toán</button>
+    </th:block>
+    <p class="ok" th:if="${order.status == 'PAID'}">Đã thanh toán thành công. Cảm ơn bạn!</p>
+    <p th:if="${order.status == 'PAID'}"><a th:href="@{/invoice(code=${order.code})}">Xem hoá đơn</a></p>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+<script>
+    function pay() {
+        fetch('/payment/callback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/xml' },
+            body: document.getElementById('xml').textContent
+        }).then(function () {
+            location.reload();
+        });
+    }
+</script>
+</body>
+</html>

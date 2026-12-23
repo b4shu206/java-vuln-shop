@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Hoá đơn')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main>
+    <h1>Hoá đơn</h1>
+    <pre class="detail" th:text="${invoice}">hoá đơn</pre>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

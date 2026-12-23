@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Đăng ký')}"></head>
+<body>
+<header th:replace="~{layout :: nav}"></header>
+<main class="narrow">
+    <h1>Đăng ký</h1>
+    <p class="err" th:if="${error}" th:text="${error}">lỗi</p>
+    <form method="post" action="/register" class="card">
+        <label>Tên đăng nhập <input name="username" required></label>
+        <label>Mật khẩu (ít nhất 6 ký tự) <input name="password" type="password" required></label>
+        <label>Họ tên <input name="fullName" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <button>Đăng ký</button>
+    </form>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>
